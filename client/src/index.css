@@ -1,0 +1,34 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: 11 13 16; --card: 20 23 28; --line: 40 45 54;
+  --fg: 237 238 240; --muted: 138 146 160;
+  --accent: 198 244 50; --accentfg: 11 13 16;
+  color-scheme: dark;
+}
+html.light {
+  --bg: 247 245 240; --card: 255 255 255; --line: 224 220 210;
+  --fg: 18 20 23; --muted: 100 106 116;
+  --accent: 70 105 0; --accentfg: 255 255 255;
+  color-scheme: light;
+}
+
+html { scroll-behavior: smooth; }
+body { @apply bg-bg text-fg font-body antialiased; }
+h1, h2, h3 { @apply font-display tracking-tight; }
+::selection { background: rgb(var(--accent) / .35); }
+
+@layer components {
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold transition duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg disabled:cursor-not-allowed disabled:opacity-50; }
+  .btn-primary { @apply btn bg-accent text-accentfg hover:brightness-110 active:scale-[.98]; }
+  .btn-ghost { @apply btn border border-line text-fg hover:bg-fg/5; }
+  .input { @apply w-full rounded-xl border border-line bg-bg px-4 py-2.5 text-sm text-fg placeholder:text-muted/70 transition focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent; }
+  .label { @apply mb-1.5 block text-xs font-medium uppercase tracking-wider text-muted; }
+  .card { @apply rounded-2xl border border-line bg-card; }
+}
+
+.skeleton { background: linear-gradient(90deg, rgb(var(--line)/.5) 25%, rgb(var(--line)/.9) 50%, rgb(var(--line)/.5) 75%); background-size: 200% 100%; @apply animate-shimmer rounded-md; }
+.grid-bg { background-image: linear-gradient(rgb(var(--line)/.5) 1px, transparent 1px), linear-gradient(90deg, rgb(var(--line)/.5) 1px, transparent 1px); background-size: 48px 48px; mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 30%, transparent 75%); }
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
